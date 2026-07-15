@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-animation" id="bgAnimation" aria-hidden="true"></div>
+    <div class="calendar-ambient" aria-hidden="true">
+        <span class="ambient-icon ambient-calendar">📅</span>
+        <span class="ambient-icon ambient-dollar">$</span>
+        <span class="ambient-icon ambient-rupee">₹</span>
+        <span class="ambient-icon ambient-card">💳</span>
+        <span class="ambient-icon ambient-chart">📊</span>
+        <span class="ambient-icon ambient-graph">📈</span>
+        <span class="ambient-icon ambient-receipt">🧾</span>
+        <span class="ambient-icon ambient-coin">🪙</span>
+        <span class="ambient-icon ambient-wallet">💼</span>
+        <span class="ambient-dot ambient-dot-a"></span>
+        <span class="ambient-dot ambient-dot-b"></span>
+        <span class="ambient-dot ambient-dot-c"></span>
+    </div>
+
+    <div class="container calendar-page">
+        <header class="header">
+            <h1>🗓️ Expense Calendar</h1>
+            <p class="page-tagline">Plan today, save tomorrow.</p>
+            <p class="header-subtitle">Monthly review, daily expenses, and transaction history</p>
+            <a href="expensedectector.html" class="secondary-btn">Back to Home</a>
+            <button id="logoutBtn" class="secondary-btn small">Logout</button>
+        </header>
+
+        <div class="balance-card">
+            <div class="balance-row">
+                <div>
+                    <small>Monthly Budget</small>
+                    <h3 id="calendarBudget">₹0</h3>
+                </div>
+                <div>
+                    <small>Spent This Month</small>
+                    <h3 id="calendarSpent">₹0</h3>
+                </div>
+                <div>
+                    <small>Remaining</small>
+                    <h3 id="calendarRemaining">₹0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis">
+            <div class="analysis-card">
+                <div class="progress-ring" id="calendarProgressRing">
+                    <div class="progress-inner">
+                        <strong id="calendarProgressText">0%</strong>
+                        <span>monthly spend</span>
+                    </div>
+                </div>
+                <div class="progress-details">
+                    <h3>Monthly Insight</h3>
+                    <p id="calendarOverview">No monthly data yet.</p>
+                    <div class="insight-stats" id="insightStats"></div>
+                </div>
+            </div>
+            <div class="upcoming-notes">
+                <h3>Upcoming Notes</h3>
+                <div id="upcomingNotes">No reminders yet.</div>
+            </div>
+        </div>
+
+        <div class="transactions">
+            <div class="calendar-toolbar">
+                <button id="prevMonth">◀ Previous</button>
+                <h2 id="monthTitle">Month</h2>
+                <button id="nextMonth">Next ▶</button>
+            </div>
+            <div class="calendar-shell">
+                <div class="calendar-float-layer" id="calendarFloatLayer" aria-hidden="true"></div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+        </div>
+
+        <div class="day-details">
+            <h3 id="selectedDateLabel">Select a day</h3>
+            <div id="dayTransactions">Choose a date from the calendar to view transactions.</div>
+        </div>
+    </div>
+
+    <div class="notes-modal" id="notesModal" aria-hidden="true">
+        <div class="notes-modal-backdrop" id="notesModalBackdrop"></div>
+        <div class="notes-modal-card" role="dialog" aria-modal="true">
+            <button type="button" class="notes-close" id="notesModalClose" aria-label="Close notes">×</button>
+            <div class="notes-modal-header">
+                <p class="notes-eyebrow">Daily Notes</p>
+                <h3 id="notesModalTitle">Select a day</h3>
+                <p class="notes-modal-subtitle" id="notesModalSubtitle">Track reminders and review daily spending in one place.</p>
+            </div>
+            <div class="notes-modal-body">
+                <div class="notes-section">
+                    <h4>Expenses</h4>
+                    <div id="notesExpensesList"></div>
+                </div>
+                <div class="notes-section">
+                    <h4>Notes</h4>
+                    <div id="notesList"></div>
+                    <textarea id="noteInput" placeholder="Add a reminder or note for this day..."></textarea>
+                    <div class="modal-actions">
+                        <button type="button" id="saveNoteBtn" class="secondary-btn small">Save Note</button>
+                        <button type="button" id="cancelNoteEditBtn" class="secondary-btn small secondary-btn-muted">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 Vartika Singh. All Rights Reserved.</footer>
+
+    <script src="calendar.js"></script>
+</body>
+</html>

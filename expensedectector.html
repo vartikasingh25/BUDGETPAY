@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Detector</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body class="dashboard-body">
+
+<div class="splash-screen" id="splashScreen" aria-hidden="true">
+    <div class="splash-glow"></div>
+    <div class="splash-particles" id="splashParticles"></div>
+
+    <div class="splash-content">
+        <div class="splash-badge">BudgetPay</div>
+        <div class="piggy-bank" aria-hidden="true">
+            <div class="piggy-ear left"></div>
+            <div class="piggy-ear right"></div>
+            <div class="piggy-body">
+                <div class="piggy-eye left"></div>
+                <div class="piggy-eye right"></div>
+                <div class="piggy-nose"></div>
+                <div class="piggy-slot"></div>
+            </div>
+            <div class="coin coin-a">₹</div>
+            <div class="coin coin-b">₹</div>
+            <div class="coin coin-c">₹</div>
+            <div class="sparkle sparkle-a"></div>
+            <div class="sparkle sparkle-b"></div>
+            <div class="sparkle sparkle-c"></div>
+        </div>
+        <h1>Building your smart savings space</h1>
+    </div>
+</div>
+
+<div class="dashboard-shell" id="dashboardShell">
+<div class="bg-animation" id="bgAnimation" aria-hidden="true"></div>
+<div class="dashboard-ornaments" aria-hidden="true">
+    <span class="ornament ornament-coin">₹</span>
+    <span class="ornament ornament-dollar">$</span>
+    <span class="ornament ornament-wallet">👛</span>
+    <span class="ornament ornament-briefcase">💼</span>
+    <span class="ornament ornament-card">💳</span>
+    <span class="ornament ornament-bag">💰</span>
+    <span class="ornament ornament-chart">📊</span>
+    <span class="ornament ornament-growth">📈</span>
+    <span class="ornament ornament-receipt">🧾</span>
+    <span class="ornament ornament-folder">📂</span>
+    <span class="ornament ornament-bank">🏦</span>
+    <span class="ornament ornament-target">🎯</span>
+    <span class="ornament ornament-calendar">📅</span>
+    <span class="ornament ornament-bulb">💡</span>
+    <span class="ornament ornament-calculator">🧮</span>
+    <span class="ornament ornament-piggy">🐷</span>
+    <span class="ornament ornament-note">💵</span>
+    <span class="ornament ornament-dot"></span>
+    <span class="ornament ornament-dot dot-b"></span>
+    <span class="ornament ornament-dot dot-c"></span>
+</div>
+
+<!-- MAIN APP -->
+
+<div class="container">
+
+
+    <header class="header">
+
+        <h1>💳 Expense Detector</h1>
+        <p class="page-tagline">Control your money before it controls you.</p>
+        <p class="header-subtitle">Smart Budget & Expense Tracker</p>
+        <button id="logoutBtn" class="secondary-btn small">Logout</button>
+
+    </header>
+
+
+
+    <div class="balance-card">
+
+        <h2>Total Budget</h2>
+
+        <input 
+type="number" 
+id="budgetInput" 
+placeholder="Enter Total Budget">
+
+<button id="setBudget">
+Set Budget
+</button>
+
+<h1 id="budgetAmount">₹0</h1>
+
+
+        <div class="balance-row">
+
+
+            <div>
+
+                <small>Spent</small>
+
+                <h3 id="spent">₹0</h3>
+
+            </div>
+
+
+
+            <div>
+
+                <small>Remaining</small>
+
+                <h3 id="remaining">₹25,000</h3>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <div class="add-expense">
+
+
+        <input 
+        type="text"
+        id="merchant"
+        placeholder="Merchant or Person Name">
+
+
+
+        <input 
+        type="number"
+        id="amount"
+        placeholder="Amount">
+
+
+
+        <select id="category">
+
+            <option>Shopping</option>
+
+            <option>Food</option>
+
+            <option>Education</option>
+
+            <option>Loan</option>
+
+            <option>Travel</option>
+
+            <option>Unknown</option>
+
+        </select>
+
+
+
+
+        <button id="addTransaction">
+
+            Add Transaction
+
+        </button>
+
+
+
+    </div>
+
+
+
+<div class="analysis">
+
+<h2>📊 Spend Analysis</h2>
+
+<div class="analysis-card">
+    <div class="progress-ring" id="progressRing">
+        <div class="progress-inner">
+            <strong id="progressText">0%</strong>
+            <span>of monthly budget spent</span>
+        </div>
+    </div>
+    <div class="progress-details">
+        <h3>Monthly Overview</h3>
+        <p id="monthlySummary">Your monthly spend will appear here.</p>
+        <a href="calendar.html" class="secondary-btn">Open Calendar & Analysis</a>
+    </div>
+</div>
+
+</div>
+
+
+    <div class="transactions">
+
+
+        <h2>Recent Transactions</h2>
+
+
+        <div id="transactionList">
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+</div>
+
+<footer>© 2026 Vartika Singh. All Rights Reserved.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+<script src="app.js"></script>
+
+
+</body>
+
+</html>

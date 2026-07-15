@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BudgetPay • Secure Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <div class="page-bg" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="floating-icons">
+            <span class="float-icon rupee">₹</span>
+            <span class="float-icon dollar">$</span>
+            <span class="float-icon card">💳</span>
+            <span class="float-icon bank">🏦</span>
+            <span class="float-icon chart">📊</span>
+            <span class="float-icon wallet">👛</span>
+        </div>
+        <div class="particle-field" id="particleField"></div>
+    </div>
+
+    <div class="page-shell">
+        <section class="brand-panel" aria-label="BudgetPay overview">
+            <div class="brand-head">
+                <div class="brand-badge">💳</div>
+                <div>
+                    <p class="eyebrow">BudgetPay • Premium Fintech</p>
+                    <h1>Smarter money. Safer growth.</h1>
+                </div>
+            </div>
+
+            <p class="brand-copy">Manage budgets, monitor income, and stay ahead of every expense with an elegant finance experience built for modern life.</p>
+
+            <div class="hero-illustration" aria-hidden="true">
+                <div class="hero-card primary-card">
+                    <span class="hero-emoji">📈</span>
+                    <div>
+                        <strong>+18.4%</strong>
+                        <p>Savings trend</p>
+                    </div>
+                </div>
+                <div class="hero-card secondary-card">
+                    <span class="hero-emoji">💰</span>
+                    <div>
+                        <strong>₹84k</strong>
+                        <p>Available cash</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="metric-card">
+                    <span class="metric-icon">💸</span>
+                    <div>
+                        <strong>Savings</strong>
+                        <p>₹12.4k</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-icon">📉</span>
+                    <div>
+                        <strong>Expenses</strong>
+                        <p>₹8.6k</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-icon">💼</span>
+                    <div>
+                        <strong>Income</strong>
+                        <p>₹20.9k</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-card" id="authCard" aria-label="Login form">
+            <div class="auth-card-inner">
+                <div class="auth-top">
+                    <div class="auth-pill">Secure Login</div>
+                    <h2>Welcome back</h2>
+                    <p>Sign in to continue your financial journey with confidence.</p>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="field-group">
+                        <label for="email">Email address</label>
+                        <div class="input-shell">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+                        </div>
+                        <div class="field-error" id="emailError"></div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="password">Password</label>
+                        <div class="input-shell">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
+                            <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">👁️</button>
+                        </div>
+                        <div class="field-error" id="passwordError"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="checkbox-row">
+                            <input type="checkbox" checked>
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="text-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-btn primary">
+                        <span class="btn-label">Login</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-check" aria-hidden="true">✓</span>
+                    </button>
+                </form>
+
+                <div class="divider"><span>Protected access</span></div>
+                <p id="authMessage" class="auth-message">Use any valid email and your fixed password to continue.</p>
+                <p class="footer-note">Protected by bank-grade encryption • BudgetPay © 2026</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>© 2026 Vartika Singh. All Rights Reserved.</footer>
+
+    <script src="login.js"></script>
+</body>
+</html>
